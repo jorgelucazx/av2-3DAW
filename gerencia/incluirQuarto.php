@@ -1,4 +1,5 @@
 
+
 <?php
 
 require_once "../sql/conexao.php";
@@ -10,18 +11,16 @@ if ($_SERVER['REQUEST_METHOD'] == "GET" && isset($_GET["numero"], $_GET["capacid
     $descricao = $_GET["descricao"];
     $valorDiaria = $_GET["valorDiaria"];
 
-    $sql = "INSERT INTO quarto (numero, capacidade, descricao, valorDiaria)
-            VALUES ('$numero', '$capacidade', '$descricao', '$valorDiaria')";
+    require_once "../sql/includeQuarto.php";
 
-    if (mysqli_query($conexao, $sql)) {
-        $result = "Quarto incluído com sucesso!";
-    } else {
-        $result = "Erro ao incluir quarto: " . mysqli_error($conexao);
-    }
 
-    echo json_encode($result);
-    exit;
 }
+  $resp = json_encode($result);
+
+    echo $resp;
+    
+?>
+
 
 ?>
 
