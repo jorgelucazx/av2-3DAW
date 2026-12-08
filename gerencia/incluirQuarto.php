@@ -3,7 +3,7 @@
 
 require_once "../sql/conexao.php";
 
-if($_SERVER['REQUEST_METHOD']=="GET" && isset($_GET["numero"], $_GET["capacidade"], $_GET["descricao"], $_GET["valorDiaria"])){
+if ($_SERVER['REQUEST_METHOD'] == "GET" && isset($_GET["numero"], $_GET["capacidade"], $_GET["descricao"], $_GET["valorDiaria"])) {
 
     $numero = $_GET["numero"];
     $capacidade = $_GET["capacidade"];
@@ -13,18 +13,31 @@ if($_SERVER['REQUEST_METHOD']=="GET" && isset($_GET["numero"], $_GET["capacidade
     $sql = "INSERT INTO quarto (numero, capacidade, descricao, valorDiaria)
             VALUES ('$numero', '$capacidade', '$descricao', '$valorDiaria')";
 
-    if(mysqli_query($conexao, $sql)){
-        echo "Quarto incluído com sucesso!";
-    }else{
-        echo "Erro ao incluir quarto: " . mysqli_error($conexao);
+    if (mysqli_query($conexao, $sql)) {
+        $result = "Quarto incluído com sucesso!";
+    } else {
+        $result = "Erro ao incluir quarto: " . mysqli_error($conexao);
     }
 
+    echo json_encode($result);
     exit;
 }
 
 ?>
 
-<Script>
+
+
+
+  
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Incluir Quarto</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    
+<script>
      function IncluirQuarto(){
 
         let numero = document.getElementById("numero").value;
@@ -57,16 +70,7 @@ if($_SERVER['REQUEST_METHOD']=="GET" && isset($_GET["numero"], $_GET["capacidade
     }
 
 
-</Script>
-
-  
-
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Incluir Quarto</title>
-    <link rel="stylesheet" href="../css/admin.css">
+</script>
 </head>
 <body>
   
