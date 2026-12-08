@@ -9,9 +9,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $idQuarto = (int) $_POST['idQuarto'];
     $numero = (int) $_POST['numero'];
 
-    $tipo = mysqli_real_escape_string($conexao, $_POST['tipo']);
-    $caracteristicas = mysqli_real_escape_string($conexao, $_POST['caracteristicas']);
-    $status = mysqli_real_escape_string($conexao, $_POST['status']);
+    $tipo =$_POST['tipo']);
+    $caracteristicas = $_POST['caracteristicas']);
+    $status = $_POST['status']);
 
     if ($id <= 0 || $idQuarto <= 0 || $numero <= 0) {
         echo "Preencha os campos corretamente!";
