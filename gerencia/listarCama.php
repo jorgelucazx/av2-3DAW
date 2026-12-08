@@ -3,7 +3,7 @@
     require_once "../sql/conexao.php";
 
     $sql = "SELECT * FROM cama ORDER BY idQuarto, numero";
-    $resultado = mysqli_query($conexao, $sql);
+    $resultado = mysqli-> ($sql);
 ?>
 
 <!DOCTYPE html>
