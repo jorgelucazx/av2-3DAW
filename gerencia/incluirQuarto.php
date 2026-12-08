@@ -1,5 +1,3 @@
-
-
 <?php
 
 require_once "../sql/conexao.php";
@@ -21,13 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] == "GET" && isset($_GET["numero"], $_GET["capacid
     
 ?>
 
-
-?>
-
-
-
-
-  
 
 <!DOCTYPE html>
 <html lang="pt-br">
