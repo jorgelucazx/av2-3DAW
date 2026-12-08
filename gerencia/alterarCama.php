@@ -5,13 +5,13 @@ require_once "../sql/conexao.php";
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
-    $id = (int) $_POST['id'];
-    $idQuarto = (int) $_POST['idQuarto'];
-    $numero = (int) $_POST['numero'];
+    $id =  $_POST['id'];
+    $idQuarto =  $_POST['idQuarto'];
+    $numero =  $_POST['numero'];
 
-    $tipo =$_POST['tipo']);
-    $caracteristicas = $_POST['caracteristicas']);
-    $status = $_POST['status']);
+    $tipo =$_POST['tipo'];
+    $caracteristicas =$_POST['caracteristicas'];
+    $status =$_POST['status'];
 
     if ($id <= 0 || $idQuarto <= 0 || $numero <= 0) {
         echo "Preencha os campos corretamente!";
@@ -25,15 +25,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             status = '$status'
             WHERE idCama = $id
             AND idQuarto = $idQuarto";
+            
+    $result = $conexao->query($sql);
 
-    if (mysqli_query($conexao, $sql)) {
-        echo "Cama alterada com sucesso!";
+    if ($result) {
+    echo "Cama alterada com sucesso!";
     } else {
-        echo "Erro ao alterar cama: " . mysqli_error($conexao);
+    echo "Erro ao alterar cama: " . $conexao->error;
     }
 
-    mysqli_close($conexao);
-    exit;
+    $conexao->close();
+    
 }
 
 
@@ -43,17 +45,18 @@ if (!isset($_GET['idCama'])) {
     exit;
 }
 
-$idCama = (int) $_GET['idCama'];
+$idCama = $_GET['idCama'];
 
 $sqlBusca = "SELECT * FROM cama WHERE idCama = $idCama";
-$resultado = mysqli_query($conexao, $sqlBusca);
+$resultado = $conexao->query($sqlBusca);
 
-if (mysqli_num_rows($resultado) == 0) {
+if ($resultado->num_rows == 0) {
     echo "Cama não encontrada!";
     exit;
 }
 
-$linha = mysqli_fetch_assoc($resultado);
+$linha = $resultado->fetch_assoc();
+
 
 ?>
 
