@@ -2,10 +2,7 @@
 
 require_once "../sql/conexao.php";
 
-if (
-    $_SERVER['REQUEST_METHOD'] == "GET" &&
-    isset($_GET["idQuarto"], $_GET["numero"], $_GET["tipo"], $_GET["caracteristicas"])
-) {
+if ( $_SERVER['REQUEST_METHOD'] == "GET" && isset($_GET["idQuarto"], $_GET["numero"], $_GET["tipo"], $_GET["caracteristicas"])) {
 
 
     $idQuarto =$_GET["idQuarto"];
