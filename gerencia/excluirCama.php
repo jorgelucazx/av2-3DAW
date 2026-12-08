@@ -1,97 +1,102 @@
-
 <?php
 
 require_once "../sql/conexao.php";
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['idCama'])) {
+if (
+    $_SERVER['REQUEST_METHOD'] == "GET" &&
+    isset($_GET["idQuarto"], $_GET["numero"], $_GET["tipo"], $_GET["caracteristicas"])
+) {
 
-    $idCama = (int) $_POST['idCama'];
 
-    $sql = "DELETE FROM cama WHERE idCama = $idCama";
+    $idQuarto =$_GET["idQuarto"];
+    $numero = $_GET["numero"];
+    $tipo = $_GET["tipo"];
+    $caracteristicas = $_GET["caracteristicas"];
 
-    if (mysqli_query($conexao, $sql)) {
-
-        if (mysqli_affected_rows($conexao) > 0) {
-            echo "Cama excluída com sucesso!";
-        } else {
-            echo "Cama não encontrada!";
-        }
-
-    } else {
-        echo "Erro ao excluir cama: " . mysqli_error($conexao);
+    require_once "../sql/includeCama.php";
+   
     }
 
-    mysqli_close($conexao);
+    $resp = json_encode($result);
 
-} else {
-    echo "ID da cama não informado!";
-}
+    echo $resp;
 
 ?>
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Excluir Cama</title>
+    <title>Incluir Cama</title>
     <link rel="stylesheet" href="../css/admin.css">
+
     <script>
+  
 
-function ExcluirCama() {
+       function IncluirCama(){
 
-    let idCama = document.getElementById("id").value;
+        let idQuarto = document.getElementById("idQuarto").value;
+        let numero = document.getElementById("numero").value;
+        let tipo = document.getElementById("tipo").value;
+        let caracteristicas = document.getElementById("caracteristicas").value;
 
-    if (idCama == "") {
-        alert("Digite o ID da cama!");
-        return;
+        let xmlhttp = new XMLHttpRequest();
+
+        xmlhttp.onreadystatechange = function(){
+
+            if(this.readyState == 4 && this.status == 200){
+                document.getElementById("msg").innerHTML = this.responseText;
+            }
+            else if(this.readyState < 4){
+                console.log("Resposta: " + this.readyState);
+            }
+            else{
+                console.log("Requisição falhou: " + this.status);
+            }
+        }
+
+        xmlhttp.open("GET", "http://localhost:3000/gerencia/incluirCama.php?idQuarto=" + idQuarto
+            + "&numero=" + numero
+            + "&tipo=" + encodeURIComponent(tipo)
+            + "&caracteristicas=" + encodeURIComponent(caracteristicas));
+
+        xmlhttp.send(); 
+
     }
-
-    if (!confirm("Deseja realmente excluir esta cama?")) {
-        return;
-    }
-
-    let xmlhttp = new XMLHttpRequest();
-
-    xmlhttp.onreadystatechange = function() {
-
-        if (this.readyState == 4 && this.status == 200) {
-            document.getElementById("msg").innerHTML = this.responseText;
-        }
-        else if (this.readyState < 4) {
-            console.log("Resposta: " + this.readyState);
-        }
-        else {
-            console.log("Requisição falhou: " + this.status);
-        }
-    };
-
-    xmlhttp.open("POST", "excluirCama.php");
-
-    xmlhttp.setRequestHeader(
-        "Content-type",
-        "application/x-www-form-urlencoded"
-    );
-
-    xmlhttp.send("idCama=" + encodeURIComponent(idCama));
-}
-
     </script>
 </head>
 <body>
-  
 
     <main>
-        <h2>Excluir Cama</h2>
+        <h2>Incluir Cama</h2>
 
-        <form action="" method="POST">
-            Digite o ID da cama: <input type="number" id="id" min="1" required>
+        <form action="" method="GET">
+
+            ID do quarto: <input type="number" id="idQuarto" min="1" required>
             <br>
 
-            <input type="button" value="Excluir Cama" onclick="ExcluirCama()">
+            Número da cama: <input type="number" id="numero" min="1" required>
+            <br>
+
+            Tipo:
+            <select id="tipo">
+                <option value="Individual">Individual</option>
+                <option value="Beliche superior">Beliche superior</option>
+                <option value="Beliche inferior">Beliche inferior</option>
+            </select>
+            <br>
+
+            Características: <input type="text" id="caracteristicas" maxlength="255">
+            <br>
+
+            <input type="button" value="Incluir Cama" onclick="IncluirCama()">
+
         </form>
 
         <p id="msg"></p>
 
-        <a href="listarCama.php">Consultar camas</a>
+        <a href="listarQuarto.php">Consultar quartos</a>
         <br>
         <a href="gerenciarCamas.php">Voltar</a>
     </main>
